@@ -25,8 +25,10 @@ export const profile: Profile = {
   intro: {
     heading: 'The origin story',
     text: [
-      "Welcome to my playground. This is where I build .NET and Angular stuff, for the best reason there is: it's fun.",
-      "Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around.",
+      "Welcome to my playground. By day, I'm Head of Engineering at Maison du Software. In here, I build .NET and Angular stuff, for the best reason there is: it's fun. No deadlines, no roadmap, just an idea and an editor.",
+      'Every hero needs a nemesis, and mine is boilerplate. If I have to write the same code over and over, I would rather build something that does it for me. That is how most of the issues below got started: errors that are plain values, validation that is written at compile time, and traces that need next to no setup.',
+      "Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around. Our first adventure together brings Outlook to the Fedora desktop, because sometimes the app you want is the one you have to build yourself.",
+      'So take a look around, open an issue or borrow an idea. The story is still being written, one line at a time.',
     ],
   },
 
