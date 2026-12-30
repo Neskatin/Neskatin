@@ -16,6 +16,8 @@
 
 <p>Every hero also needs a secret base. Mine is a homelab: Fedora servers and a NAS, with Docker running on all of it. Reverse proxy, DNS, backups: I set it all up myself and keep it as code, like any other project. And the base is still growing: Kubernetes and Grafana monitoring are in the works, with many more to come. Is it more infrastructure than one home needs? Absolutely.</p>
 
+<p>And what's a secret base without gadgets? Home Assistant runs my home automation, and it's a project I keep coming back to. There is always one more thing to automate and one more routine to fine-tune. It will probably never be finished, and that's exactly the fun of it.</p>
+
 <p>So take a look around, open an issue or borrow an idea. The story is still being written, one line at a time.</p>
 
 <h2>Featured issues</h2>
