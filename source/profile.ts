@@ -25,8 +25,8 @@ export const profile: Profile = {
   intro: {
     heading: 'The origin story',
     text: [
-      "Hi, I'm Alex, Head of Engineering at [Maison du Software](https://maisondu.software/) in Zürich.",
-      "I build stuff as a hobby, simply because I like building stuff. Right now you'll mostly find .NET here. My Angular libraries are still on their way over.",
+      "Welcome to my playground. This is where I build .NET and Angular stuff, for the best reason there is: it's fun.",
+      "Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around.",
     ],
   },
 
@@ -80,7 +80,8 @@ export const profile: Profile = {
   outro: {
     heading: 'To be continued…',
     text: [
-      'More at [alex.wissmann.dev](https://alex.wissmann.dev/), or browse [all my repositories](https://github.com/Neskatin?tab=repositories).',
+      "Are you a good developer looking for your next adventure? [Hit us up](https://maisondu.software/karriere) at Maison du Software. Coffee's on us!",
+      'Want to see more from me first? Visit [alex.wissmann.dev](https://alex.wissmann.dev/) or browse [all my repositories](https://github.com/Neskatin?tab=repositories).',
     ],
   },
 };

@@ -8,9 +8,9 @@
 
 <h2>The origin story</h2>
 
-<p>Hi, I'm Alex, Head of Engineering at <a href="https://maisondu.software/">Maison du Software</a> in Zürich.</p>
+<p>Welcome to my playground. This is where I build .NET and Angular stuff, for the best reason there is: it's fun.</p>
 
-<p>I build stuff as a hobby, simply because I like building stuff. Right now you'll mostly find .NET here. My Angular libraries are still on their way over.</p>
+<p>Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around.</p>
 
 <h2>Featured issues</h2>
 
@@ -27,4 +27,6 @@
 
 <h2>To be continued…</h2>
 
-<p>More at <a href="https://alex.wissmann.dev/">alex.wissmann.dev</a>, or browse <a href="https://github.com/Neskatin?tab=repositories">all my repositories</a>.</p>
+<p>Are you a good developer looking for your next adventure? <a href="https://maisondu.software/karriere">Hit us up</a> at Maison du Software. Coffee's on us!</p>
+
+<p>Want to see more from me first? Visit <a href="https://alex.wissmann.dev/">alex.wissmann.dev</a> or browse <a href="https://github.com/Neskatin?tab=repositories">all my repositories</a>.</p>
