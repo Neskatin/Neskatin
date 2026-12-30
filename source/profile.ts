@@ -28,7 +28,7 @@ export const profile: Profile = {
       "Welcome to my playground. By day, I'm Head of Engineering at Maison du Software. In here, I build .NET and Angular stuff, for the best reason there is: it's fun. No deadlines, no roadmap, just an idea and an editor.",
       'Every hero needs a nemesis, and mine is boilerplate. If I have to write the same code over and over, I would rather build something that does it for me. That is how most of the issues below got started: errors that are plain values, validation that is written at compile time, and traces that need next to no setup.',
       "Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around. Our first adventure together brings Outlook to the Fedora desktop, because sometimes the app you want is the one you have to build yourself.",
-      'Every hero also needs a secret base. Mine is a homelab: Fedora servers and a NAS, with Docker running on all of it. Reverse proxy, DNS, backups, dashboards: I set it all up myself and keep it as code, like any other project. Is it more infrastructure than one home needs? Absolutely.',
+      'Every hero also needs a secret base. Mine is a homelab: Fedora servers and a NAS, with Docker running on all of it. Reverse proxy, DNS, backups: I set it all up myself and keep it as code, like any other project. And the base is still growing: Kubernetes and Grafana monitoring are in the works, with many more to come. Is it more infrastructure than one home needs? Absolutely.',
       'So take a look around, open an issue or borrow an idea. The story is still being written, one line at a time.',
     ],
   },
