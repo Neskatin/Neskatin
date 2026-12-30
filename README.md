@@ -1,55 +1,40 @@
-[![Header](https://raw.githubusercontent.com/Neskatin/Neskatin/master/banner.webp "Header")](https://alex.wissmann.dev/)
+<a href="https://alex.wissmann.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Alexander Wissmann, Head of Engineering @ Maison du Software. Building the future, one line at a time." width="100%"></picture></a>
 
-# Hi there! <img src="https://raw.githubusercontent.com/Neskatin/Neskatin/master/wave.gif" width="30px" height="30px" /> I'm Alex
+<p align="center">
+<a href="https://alex.wissmann.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-read-the-full-issue-dark.svg"><img src="assets/button-read-the-full-issue-light.svg" alt="Read the full issue" width="214"></picture></a>
+&nbsp;
+<a href="https://maisondu.software/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-maison-du-software-dark.svg"><img src="assets/button-maison-du-software-light.svg" alt="Maison du Software" width="230"></picture></a>
+</p>
 
-🚀 .NET & Angular Developer | 🖥️ JetBrains Enthusiast | ⚡ Passionate about Clean Code
+<h2>The origin story</h2>
 
-## 🔧 Tech Stack
-### Operating System:
-![](https://img.shields.io/badge/OS-Fedora-informational?style=flat&logo=fedora&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/OS-Windows-informational?style=flat&logo=windows&logoColor=white&color=4473DA)
+<p>Welcome to my playground. By day, I'm Head of Engineering at Maison du Software. In here, I build .NET and Angular stuff, for the best reason there is: it's fun. No deadlines, no roadmap, just an idea and an editor.</p>
 
-### IDE & Utils:
-![](https://img.shields.io/badge/IDE-Rider-informational?style=flat&logo=rider&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/IDE-WebStorm-informational?style=flat&logo=webstorm&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/IDE-VS%20Code-informational?style=flat&logo=vscode&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Utils-GitKraken-informational?style=flat&logo=gitkraken&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Utils-Postman-informational?style=flat&logo=postman&logoColor=white&color=4473DA)
+<p>Every hero needs a nemesis, and mine is boilerplate. If I have to write the same code over and over, I would rather build something that does it for me. That is how most of the issues below got started: errors that are plain values, validation that is written at compile time, and traces that need next to no setup.</p>
 
-### Code:
-![](https://img.shields.io/badge/Code-Angular-informational?style=flat&logo=angular&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Code-.NET-informational?style=flat&logo=dotnet&logoColor=white&color=4473DA)
+<p>Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around. Our first adventure together brings Outlook to the Fedora desktop, because sometimes the app you want is the one you have to build yourself.</p>
 
-### Tools:
-![](https://img.shields.io/badge/Tools-Docker-informational?style=flat&logo=docker&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Tools-MS%20SQL-informational?style=flat&logo=mssql&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Tools-Redis-informational?style=flat&logo=redis&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Tools-PostgreSQL-informational?style=flat&logo=postgresql&logoColor=white&color=4473DA)
-![](https://img.shields.io/badge/Tools-DragonflyDB-informational?style=flat&logo=dragonflydb&logoColor=white&color=4473DA)
+<p>Every hero also needs a secret base. Mine is a homelab: Fedora servers and a NAS, with Docker running on all of it. Reverse proxy, DNS, backups: I set it all up myself and keep it as code, like any other project. And the base is still growing: Kubernetes and Grafana monitoring are in the works, with many more to come. Is it more infrastructure than one home needs? Absolutely.</p>
 
-## 📌 Featured Projects
+<p>And what's a secret base without gadgets? Home Assistant runs my home automation, and it's a project I keep coming back to. There is always one more thing to automate and one more routine to fine-tune. It will probably never be finished, and that's exactly the fun of it.</p>
 
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=Neskatin&repo=Blueprint.Dotnet&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21)](https://github.com/Neskatin/Blueprint.Dotnet)
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=Neskatin&repo=Blueprint.Angular&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21)](https://github.com/Neskatin/Blueprint.Angular)
+<p>So take a look around, open an issue or borrow an idea. The story is still being written, one line at a time.</p>
 
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=Neskatin&repo=Blueprint.AngularDotnet&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21)](https://github.com/Neskatin/Blueprint.AngularDotnet)
-[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=Neskatin&repo=Workflows&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21)](https://github.com/Neskatin/Workflows)
+<h2>Featured issues</h2>
 
-## 📈 GitHub Stats
-![Your GitHub stats](https://github-readme-stats.vercel.app/api?username=Neskatin&show_icons=true&line_height=27&count_private=true&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21&rank_icon=github)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Neskatin&hide=html,tex&title_color=ffffff&text_color=c9cacc&icon_color=4473DA&bg_color=1d1f21&langs_count=3)
+<p align="center">
+<a href="https://github.com/Neskatin/ErrorOr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-erroror-dark.svg"><img src="assets/project-erroror-light.svg" alt="ErrorOr: Return errors as values, not as exceptions." width="410"></picture></a>
+<a href="https://github.com/Neskatin/Validation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-validation-dark.svg"><img src="assets/project-validation-light.svg" alt="Validation: Attributes in, validation code out. At compile time." width="410"></picture></a>
+<a href="https://github.com/Neskatin/Diagnostics"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-diagnostics-dark.svg"><img src="assets/project-diagnostics-light.svg" alt="Diagnostics: Traces and metrics without the boilerplate." width="410"></picture></a>
+<a href="https://github.com/Neskatin/Outlook-for-Linux"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-outlook-for-linux-dark.svg"><img src="assets/project-outlook-for-linux-light.svg" alt="Outlook for Linux: Outlook on the web as a Fedora desktop app." width="410"></picture></a>
+</p>
 
-## Work at:
+<h2>The arsenal</h2>
 
-[![Maison du Software](https://raw.githubusercontent.com/Neskatin/Neskatin/master/work.webp "Maison du Software")](https://maisondu.software/)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Build: C# / .NET, Angular, TypeScript, Rust; Craft: Rider, WebStorm, RustRover, DataGrip, Zed; Ship: Azure DevOps, GitHub Actions, Docker, OpenTelemetry, App Insights; Host: Functions, App Service, AKS, Fedora Server, Synology NAS; Store: SQL Server, PostgreSQL, SQLite, Redis, DragonflyDB" width="100%"></picture>
 
----
+<h2>To be continued…</h2>
 
-💡 *Always learning and building something cool! 🚀*
+<p>Are you a good developer looking for your next adventure? <a href="https://maisondu.software/karriere">Hit us up</a> at Maison du Software. Coffee's on us! ☕</p>
 
-<!-- Resources -->
-<!-- Icons: https://simpleicons.org/ -->
-<!-- GitHub Stats: https://github.com/anuraghazra/github-readme-stats -->
-<!-- Emojis: https://emojipedia.org/emoji/ -->
-<!-- HTML Emojis: https://www.fileformat.info/index.htm -->
-<!-- Shields: https://shields.io/ -->
+<p>Want to see more from me first? Visit <a href="https://alex.wissmann.dev/">alex.wissmann.dev</a> or browse <a href="https://github.com/Neskatin?tab=repositories">all my repositories</a>.</p>

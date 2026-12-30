@@ -1,0 +1,61 @@
+# =============================================================================
+# Workflow: pr.yml
+#
+# Purpose:
+#   Pull request validation for the GitHub profile.
+#
+# Features:
+#   - Runs `make check`, the same checks as on a developer machine
+#   - Covers formatting, linting, types, and the build
+#   - Fails when README.md or assets/ were not regenerated
+#   - No publishing or deployment
+#
+# Triggers:
+#   - PR: pull requests targeting main
+#   - Manual: workflow_dispatch
+# =============================================================================
+
+name: PR Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: "PR: Check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Run checks
+        run: make check
+
+      - name: Check generated files are up to date
+        run: |
+          changes="$(git status --porcelain -- README.md assets)"
+          if [ -n "$changes" ]; then
+            echo "::error::Generated files are outdated. Run 'make build' and commit README.md and assets/."
+            echo "$changes"
+            git diff --stat -- README.md assets
+            exit 1
+          fi
