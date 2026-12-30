@@ -27,6 +27,6 @@
 
 <h2>To be continued…</h2>
 
-<p>Are you a good developer looking for your next adventure? <a href="https://maisondu.software/karriere">Hit us up</a> at Maison du Software. Coffee's on us!</p>
+<p>Are you a good developer looking for your next adventure? <a href="https://maisondu.software/karriere">Hit us up</a> at Maison du Software. Coffee's on us! ☕</p>
 
 <p>Want to see more from me first? Visit <a href="https://alex.wissmann.dev/">alex.wissmann.dev</a> or browse <a href="https://github.com/Neskatin?tab=repositories">all my repositories</a>.</p>

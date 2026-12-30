@@ -80,7 +80,7 @@ export const profile: Profile = {
   outro: {
     heading: 'To be continued…',
     text: [
-      "Are you a good developer looking for your next adventure? [Hit us up](https://maisondu.software/karriere) at Maison du Software. Coffee's on us!",
+      "Are you a good developer looking for your next adventure? [Hit us up](https://maisondu.software/karriere) at Maison du Software. Coffee's on us! ☕",
       'Want to see more from me first? Visit [alex.wissmann.dev](https://alex.wissmann.dev/) or browse [all my repositories](https://github.com/Neskatin?tab=repositories).',
     ],
   },
