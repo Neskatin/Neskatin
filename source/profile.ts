@@ -73,15 +73,24 @@ export const profile: Profile = {
   tools: {
     heading: 'The arsenal',
     groups: [
+      // What I write
       { title: 'Build', color: 'red', items: ['C# / .NET', 'Angular', 'TypeScript', 'Rust'] },
-      { title: 'Craft', color: 'purple', items: ['Fedora', 'Rider', 'WebStorm', 'Zed'] },
+      // Where I write it
+      { title: 'Craft', color: 'purple', items: ['Rider', 'WebStorm', 'RustRover', 'DataGrip', 'Zed'] },
+      // How it gets out and how I watch it
       {
         title: 'Ship',
         color: 'amber',
-        items: ['Azure', 'Azure Pipelines', 'GitHub Actions', 'OpenTelemetry'],
+        items: ['Azure DevOps', 'GitHub Actions', 'Docker', 'OpenTelemetry', 'App Insights'],
       },
-      { title: 'Host', color: 'green', items: ['Docker', 'Fedora Server', 'Komodo', 'Traefik', 'AdGuard Home'] },
-      { title: 'Store', color: 'blue', items: ['PostgreSQL', 'SQL Server', 'Redis', 'DragonflyDB'] },
+      // Where it runs
+      {
+        title: 'Host',
+        color: 'green',
+        items: ['Functions', 'App Service', 'AKS', 'Fedora Server', 'Synology NAS'],
+      },
+      // Where the data lives
+      { title: 'Store', color: 'blue', items: ['SQL Server', 'PostgreSQL', 'SQLite', 'Redis', 'DragonflyDB'] },
     ],
   },
 

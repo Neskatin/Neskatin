@@ -29,7 +29,7 @@
 
 <h2>The arsenal</h2>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Build: C# / .NET, Angular, TypeScript, Rust; Ship: Azure, Azure Pipelines, GitHub Actions, OpenTelemetry; Store: PostgreSQL, SQL Server, Redis, DragonflyDB; Host: Docker, Fedora Server, Komodo, Traefik, AdGuard Home; Craft: Fedora, Rider, WebStorm, Zed" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Build: C# / .NET, Angular, TypeScript, Rust; Craft: Rider, WebStorm, RustRover, DataGrip, Zed; Ship: Azure DevOps, GitHub Actions, Docker, OpenTelemetry, App Insights; Host: Functions, App Service, AKS, Fedora Server, Synology NAS; Store: SQL Server, PostgreSQL, SQLite, Redis, DragonflyDB" width="100%"></picture>
 
 <h2>To be continued…</h2>
 
