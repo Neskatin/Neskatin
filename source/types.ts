@@ -3,8 +3,18 @@
 export type Color = 'red' | 'amber' | 'blue' | 'purple' | 'green';
 
 export type Icon =
-  | 'fork' | 'shield' | 'pulse' | 'mail' | 'code' | 'box'
-  | 'clock' | 'bolt' | 'list' | 'layers' | 'window' | 'equals';
+  | 'fork'
+  | 'shield'
+  | 'pulse'
+  | 'mail'
+  | 'code'
+  | 'box'
+  | 'clock'
+  | 'bolt'
+  | 'list'
+  | 'layers'
+  | 'window'
+  | 'equals';
 
 export interface Button {
   label: string;

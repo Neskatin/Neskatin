@@ -4,8 +4,10 @@
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import * as fontkit from 'fontkit';
 import subsetFont from 'subset-font';
+
 import { profile } from './profile.ts';
 import type { Color, Icon, Project } from './types.ts';
 
@@ -28,12 +30,32 @@ const AMBER = COLORS.amber.fill;
 
 const THEMES = {
   dark: {
-    bg: '#0e1530', surface: '#1a2550', text: CREAM, line: CREAM, shadow: RED,
-    first: RED, last: AMBER, dot: '#ffffff', dotOpacity: 0.07, ray: RED, rayOpacity: 0.16, redShadow: CREAM,
+    bg: '#0e1530',
+    surface: '#1a2550',
+    text: CREAM,
+    line: CREAM,
+    shadow: RED,
+    first: RED,
+    last: AMBER,
+    dot: '#ffffff',
+    dotOpacity: 0.07,
+    ray: RED,
+    rayOpacity: 0.16,
+    redShadow: CREAM,
   },
   light: {
-    bg: '#f6efe0', surface: '#fffaf0', text: '#15172a', line: '#15172a', shadow: '#15172a',
-    first: AMBER, last: RED, dot: '#15172a', dotOpacity: 0.1, ray: AMBER, rayOpacity: 0.38, redShadow: INK,
+    bg: '#f6efe0',
+    surface: '#fffaf0',
+    text: '#15172a',
+    line: '#15172a',
+    shadow: '#15172a',
+    first: AMBER,
+    last: RED,
+    dot: '#15172a',
+    dotOpacity: 0.1,
+    ray: AMBER,
+    rayOpacity: 0.38,
+    redShadow: INK,
   },
 };
 type Theme = (typeof THEMES)['dark'];
@@ -118,20 +140,25 @@ class Svg {
   text(x: number, y: number, text: string, size: number, fill: string, font: FontName = 'Bangers', extra = '') {
     const chars = this.used.get(font) ?? new Set();
     for (const char of text) {
-      if (!FONTS[font].metrics.hasGlyphForCodePoint(char.codePointAt(0)!)) {
+      if (!FONTS[font].metrics.hasGlyphForCodePoint(char.codePointAt(0) ?? 0)) {
         throw new Error(`The font ${font} has no "${char}" (used in "${text}")`);
       }
       chars.add(char);
     }
     this.used.set(font, chars);
-    this.add(`<text x="${round(x)}" y="${round(y)}" font-family="${font}" font-size="${size}" fill="${fill}" ${extra}>${escape(text)}</text>`);
+    this.add(
+      `<text x="${round(x)}" y="${round(y)}" font-family="${font}" font-size="${size}" fill="${fill}" ${extra}>${escape(text)}</text>`,
+    );
   }
 
   async save(name: string) {
     const faces = await Promise.all(
       [...this.used].map(async ([font, chars]) => {
         const { data, axes } = FONTS[font];
-        const woff = await subsetFont(data, [...chars].sort().join(''), { targetFormat: 'woff2', variationAxes: axes });
+        const woff = await subsetFont(data, [...chars].toSorted().join(''), {
+          targetFormat: 'woff2',
+          variationAxes: axes,
+        });
         return `@font-face{font-family:${font};src:url(data:font/woff2;base64,${woff.toString('base64')}) format('woff2')}`;
       }),
     );
@@ -147,7 +174,8 @@ const dots = (color: string, opacity: number, step = 10, radius = 1.3) =>
   `<pattern id="d" width="${step}" height="${step}" patternUnits="userSpaceOnUse"><circle cx="${step / 2}" cy="${step / 2}" r="${radius}" fill="${color}" fill-opacity="${opacity}"/></pattern>`;
 
 function rays(cx: number, cy: number, radius: number, count: number, color: string, opacity: number, share: number) {
-  const point = (angle: number) => `${Math.round(cx + radius * Math.cos(angle))} ${Math.round(cy + radius * Math.sin(angle))}`;
+  const point = (angle: number) =>
+    `${Math.round(cx + radius * Math.cos(angle))} ${Math.round(cy + radius * Math.sin(angle))}`;
   let path = '';
   for (let i = 0; i < count; i++) {
     path += `M${cx} ${cy}L${point((2 * Math.PI * i) / count)}L${point((2 * Math.PI * (i + share)) / count)}Z`;
@@ -165,6 +193,9 @@ function burst(cx: number, cy: number, outer: number, inner: number, spikes: num
 }
 
 // ---------- Images ----------
+/** Start of the typing animation for the letter at `index`. */
+const typingDelay = (index: number) => `style="animation-delay:${(0.8 + index * 0.07).toFixed(2)}s"`;
+
 function hero(theme: Theme): Svg {
   const { caption, name, role, slogan } = profile.hero;
   const svg = new Svg(1200, 500, `${name}. ${slogan}.`);
@@ -183,8 +214,12 @@ function hero(theme: Theme): Svg {
   svg.add(`<g clip-path="url(#p)"><rect width="1200" height="500" fill="${theme.bg}"/>`);
   svg.add(rays(930, 230, 1100, 44, theme.ray, theme.rayOpacity, 0.3));
   svg.add('<rect width="1200" height="500" fill="url(#d)"/>');
-  svg.add(`<image href="data:image/jpeg;base64,${portrait}" x="690" y="0" width="500" height="500" clip-path="url(#a)"/>`);
-  svg.add(`<path d="M800 0L721 488" stroke="${INK}" stroke-width="20"/><path d="M800 0L721 488" stroke="${CREAM}" stroke-width="12"/></g>`);
+  svg.add(
+    `<image href="data:image/jpeg;base64,${portrait}" x="690" y="0" width="500" height="500" clip-path="url(#a)"/>`,
+  );
+  svg.add(
+    `<path d="M800 0L721 488" stroke="${INK}" stroke-width="20"/><path d="M800 0L721 488" stroke="${CREAM}" stroke-width="12"/></g>`,
+  );
   svg.add(`<rect x="6" y="6" width="1176" height="476" rx="6" fill="none" stroke="${theme.line}" stroke-width="5"/>`);
 
   const captionText = caption.toUpperCase();
@@ -205,7 +240,15 @@ function hero(theme: Theme): Svg {
   for (const { y, text, fill, shadow } of nameLines) {
     const size = fitSize('Bangers', text, 118, 660, 3);
     svg.text(53, y + 5, text, size, shadow, 'Bangers', 'letter-spacing="3"');
-    svg.text(48, y, text, size, fill, 'Bangers', `letter-spacing="3" stroke="${INK}" stroke-width="5" paint-order="stroke" stroke-linejoin="round"`);
+    svg.text(
+      48,
+      y,
+      text,
+      size,
+      fill,
+      'Bangers',
+      `letter-spacing="3" stroke="${INK}" stroke-width="5" paint-order="stroke" stroke-linejoin="round"`,
+    );
   }
   svg.text(50, 342, role, fitSize('JetBrainsMono', role, 23, 660), theme.text, 'JetBrainsMono');
 
@@ -216,15 +259,15 @@ function hero(theme: Theme): Svg {
   );
   const size = fitSize('JetBrainsMono', slogan, 25.5, 602);
   const advance = textWidth('JetBrainsMono', 'M', size);
-  const delay = (index: number) => `style="animation-delay:${(0.8 + index * 0.07).toFixed(2)}s"`;
   const cursor = (index: number, css: string) =>
     `<rect class="${css}" x="${round(66 + index * advance + 2)}" y="398" width="4" height="29" fill="${RED}"`;
   const letters = [...slogan];
   letters.forEach((letter, i) => {
-    if (letter !== ' ') svg.text(66 + i * advance, 421, letter, size, INK, 'JetBrainsMono', `class="c" ${delay(i)}`);
-    svg.add(`${cursor(i + 1, 'q')} ${delay(i)}/>`);
+    if (letter !== ' ')
+      svg.text(66 + i * advance, 421, letter, size, INK, 'JetBrainsMono', `class="c" ${typingDelay(i)}`);
+    svg.add(`${cursor(i + 1, 'q')} ${typingDelay(i)}/>`);
   });
-  svg.add(`<g class="c" ${delay(letters.length)}>${cursor(letters.length, 'k')}/></g>`);
+  svg.add(`<g class="c" ${typingDelay(letters.length)}>${cursor(letters.length, 'k')}/></g>`);
   return svg;
 }
 
@@ -234,7 +277,8 @@ function cover(theme: Theme, project: Project, issue: number): Svg {
   const title = titleOf(project);
   const { fill, text } = COLORS[project.color];
   const svg = new Svg(600, 290, title);
-  svg.defs = dots('#000', 0.16, 9, 2) + '<clipPath id="p"><rect x="5" y="5" width="580" height="270" rx="6"/></clipPath>';
+  svg.defs =
+    dots('#000', 0.16, 9, 2) + '<clipPath id="p"><rect x="5" y="5" width="580" height="270" rx="6"/></clipPath>';
   svg.add(`<rect x="14" y="14" width="580" height="270" rx="6" fill="${theme.shadow}"/>`);
   svg.add(`<g clip-path="url(#p)"><rect width="600" height="290" fill="${fill}"/>`);
   svg.add(rays(478, 150, 620, 30, '#fff', 0.13, 0.45));
@@ -242,10 +286,14 @@ function cover(theme: Theme, project: Project, issue: number): Svg {
   svg.add(`<rect x="5" y="5" width="580" height="270" rx="6" fill="none" stroke="${theme.line}" stroke-width="5"/>`);
 
   const label = `ISSUE #${issue}`;
-  svg.add(`<rect x="28" y="28" width="${Math.round(textWidth('Bangers', label, 23, 1) + 24)}" height="36" fill="${CREAM}" stroke="${INK}" stroke-width="3"/>`);
+  svg.add(
+    `<rect x="28" y="28" width="${Math.round(textWidth('Bangers', label, 23, 1) + 24)}" height="36" fill="${CREAM}" stroke="${INK}" stroke-width="3"/>`,
+  );
   svg.text(40, 54, label, 23, INK, 'Bangers', 'letter-spacing="1"');
   svg.add(burst(478, 158, 98, 72, 14, project.color === 'amber' ? CREAM : AMBER));
-  svg.add(`<g transform="translate(478 158) scale(.92)" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${ICONS[project.icon]}</g>`);
+  svg.add(
+    `<g transform="translate(478 158) scale(.92)" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${ICONS[project.icon]}</g>`,
+  );
 
   const highlight = project.highlight ?? '';
   const parts = [{ word: title.slice(0, title.length - highlight.length), color: text }];
@@ -281,7 +329,9 @@ function tools(theme: Theme): Svg {
       `<rect x="${x + dx}" y="${5 + dy}" width="${round(width)}" height="${height}" rx="6" ${attributes}/>`;
     const right = round(x + width);
     svg.add(
-      box(8, 8, `fill="${theme.shadow}"`) + box(0, 0, `fill="${theme.surface}"`) + box(0, 0, 'fill="url(#d)"') +
+      box(8, 8, `fill="${theme.shadow}"`) +
+        box(0, 0, `fill="${theme.surface}"`) +
+        box(0, 0, 'fill="url(#d)"') +
         `<path d="M${x} 5H${right}V56L${x} 72Z" fill="${fill}"/><path d="M${x} 72L${right} 56" stroke="${theme.line}" stroke-width="4"/>` +
         box(0, 0, `fill="none" stroke="${theme.line}" stroke-width="5"`),
     );
@@ -309,7 +359,11 @@ function button(theme: Theme, label: string, color: Color): Svg {
 }
 
 // ---------- README and preview ----------
-const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 const projectFile = (project: Project) => `project-${slug(project.repo)}`;
 const buttonFile = (label: string) => `button-${slug(label)}`;
 
@@ -319,24 +373,33 @@ const picture = (file: string, alt: string, width: number | string) =>
 const link = (url: string, content: string) => `<a href="${escape(url)}">${content}</a>`;
 const section = (heading: string, content: string) => `<h2>${escape(heading)}</h2>\n\n${content}`;
 const paragraphs = (texts: string[]) =>
-  texts.map((text) => `<p>${escape(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')}</p>`).join('\n\n');
+  texts
+    .map((text) => `<p>${escape(text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')}</p>`)
+    .join('\n\n');
 
 function readme(): string {
-  const { hero, buttons, intro, projects, tools, outro, website, githubUser } = profile;
-  const toolList = tools.groups.map((group) => `${group.title}: ${group.items.join(', ')}`).join('; ');
-  const parts = [link(website, picture('hero', `${hero.name}, ${hero.role}. ${hero.slogan}.`, '100%'))];
+  const { buttons, intro, projects, outro, website, githubUser } = profile;
+  const { name, role, slogan } = profile.hero;
+  const { heading, groups } = profile.tools;
+  const toolList = groups.map((group) => `${group.title}: ${group.items.join(', ')}`).join('; ');
+  const parts = [link(website, picture('hero', `${name}, ${role}. ${slogan}.`, '100%'))];
   if (buttons.length) {
-    const items = buttons.map(({ label, url }) => link(url, picture(buttonFile(label), label, Math.round((buttonWidth(label) + 10) * 0.8))));
+    const items = buttons.map(({ label, url }) =>
+      link(url, picture(buttonFile(label), label, Math.round((buttonWidth(label) + 10) * 0.8))),
+    );
     parts.push(`<p align="center">\n${items.join('\n&nbsp;\n')}\n</p>`);
   }
   parts.push(section(intro.heading, paragraphs(intro.text)));
   if (projects.items.length) {
     const items = projects.items.map((project) =>
-      link(`https://github.com/${githubUser}/${project.repo}`, picture(projectFile(project), `${titleOf(project)}: ${project.description}`, 410)),
+      link(
+        `https://github.com/${githubUser}/${project.repo}`,
+        picture(projectFile(project), `${titleOf(project)}: ${project.description}`, 410),
+      ),
     );
     parts.push(section(projects.heading, `<p align="center">\n${items.join('\n')}\n</p>`));
   }
-  if (tools.groups.length) parts.push(section(tools.heading, picture('tools', toolList, '100%')));
+  if (groups.length) parts.push(section(heading, picture('tools', toolList, '100%')));
   parts.push(section(outro.heading, paragraphs(outro.text)));
   return parts.join('\n\n') + '\n';
 }
@@ -366,37 +429,49 @@ show();
 `;
 
 // ---------- Build ----------
+const oneOf = (value: string, allowed: object, where: string) => {
+  if (!Object.hasOwn(allowed, value))
+    throw new Error(`${where}: "${value}" is not one of ${Object.keys(allowed).join(', ')}`);
+};
+const unique = (names: string[], where: string) => {
+  const twice = names.find((name, i) => names.indexOf(name) !== i);
+  if (twice) throw new Error(`${where}: "${twice}" is listed twice`);
+};
+
 /** Node does not check types, so catch typos in profile.ts with a readable message. */
 function validate() {
-  const oneOf = (value: string, allowed: object, where: string) => {
-    if (!Object.hasOwn(allowed, value)) throw new Error(`${where}: "${value}" is not one of ${Object.keys(allowed).join(', ')}`);
-  };
-  const unique = (names: string[], where: string) => {
-    const twice = names.find((name, i) => names.indexOf(name) !== i);
-    if (twice) throw new Error(`${where}: "${twice}" is listed twice`);
-  };
   for (const { label, color } of profile.buttons) oneOf(color, COLORS, `Button "${label}"`);
   for (const { title, color } of profile.tools.groups) oneOf(color, COLORS, `Tools "${title}"`);
   for (const project of profile.projects.items) {
     const where = `Project "${project.repo}"`;
     oneOf(project.color, COLORS, where);
     oneOf(project.icon, ICONS, where);
-    if (!titleOf(project).endsWith(project.highlight ?? '')) throw new Error(`${where}: the title does not end with "${project.highlight}"`);
-    if (wrap('Inter', project.description, 23, 300).length > 2) throw new Error(`${where}: the description is too long, it has to fit on two lines`);
+    if (!titleOf(project).endsWith(project.highlight ?? ''))
+      throw new Error(`${where}: the title does not end with "${project.highlight}"`);
+    if (wrap('Inter', project.description, 23, 300).length > 2)
+      throw new Error(`${where}: the description is too long, it has to fit on two lines`);
   }
   unique(profile.projects.items.map(projectFile), 'Projects');
-  unique(profile.buttons.map(({ label }) => buttonFile(label)), 'Buttons');
+  unique(
+    profile.buttons.map(({ label }) => buttonFile(label)),
+    'Buttons',
+  );
 }
 
 async function build() {
   validate();
   mkdirSync(OUT, { recursive: true });
-  const images = Object.entries(THEMES).flatMap(([name, theme]): [string, Svg][] => [
-    [`hero-${name}.svg`, hero(theme)],
-    ...(profile.tools.groups.length ? [[`tools-${name}.svg`, tools(theme)] as [string, Svg]] : []),
-    ...profile.buttons.map(({ label, color }): [string, Svg] => [`${buttonFile(label)}-${name}.svg`, button(theme, label, color)]),
-    ...profile.projects.items.map((project, i): [string, Svg] => [`${projectFile(project)}-${name}.svg`, cover(theme, project, i + 1)]),
-  ]);
+  const images: [string, Svg][] = [];
+  for (const [name, theme] of Object.entries(THEMES)) {
+    images.push([`hero-${name}.svg`, hero(theme)]);
+    if (profile.tools.groups.length) images.push([`tools-${name}.svg`, tools(theme)]);
+    for (const { label, color } of profile.buttons) {
+      images.push([`${buttonFile(label)}-${name}.svg`, button(theme, label, color)]);
+    }
+    for (const [i, project] of profile.projects.items.entries()) {
+      images.push([`${projectFile(project)}-${name}.svg`, cover(theme, project, i + 1)]);
+    }
+  }
   await Promise.all(images.map(([file, svg]) => svg.save(file)));
 
   // Remove covers and buttons that are no longer in profile.ts.

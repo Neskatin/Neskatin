@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## Project
+
+- GitHub profile page, managed with pnpm. Never use npm or yarn.
+- Edit the content in `source/profile.ts`. `source/build.ts` generates `README.md` and `assets/*.svg`, never edit those by hand.
+- Run `make build` after changes in `source/` and include the regenerated files. `make preview` opens the result in the browser.
+- Oxfmt formats and Oxlint lints TypeScript. Run `pnpm lint:fix` after changes.
+
 ## Security Guidelines
 
 * Never commit secrets, tokens, certificates, or connection strings.

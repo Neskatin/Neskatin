@@ -8,5 +8,6 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true,
     "types": ["node"]
-  }
+  },
+  "include": ["source"]
 }

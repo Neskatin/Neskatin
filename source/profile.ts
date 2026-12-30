@@ -1,7 +1,7 @@
 import type { Profile } from './types.ts';
 
 /**
- * Everything shown on the GitHub profile. Edit this file, then run `make`.
+ * Everything shown on the GitHub profile. Edit this file, then run `make build`.
  *
  * Colors: red, amber, blue, purple, green
  * Icons:  fork, shield, pulse, mail, code, box, clock, bolt, list, layers, window, equals
