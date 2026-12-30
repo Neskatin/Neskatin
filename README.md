@@ -14,6 +14,8 @@
 
 <p>Lately, a new character has entered the story: Rust. We've only just met, but I have a feeling it's sticking around. Our first adventure together brings Outlook to the Fedora desktop, because sometimes the app you want is the one you have to build yourself.</p>
 
+<p>Every hero also needs a secret base. Mine is a homelab: Fedora servers and a NAS, with Docker running on all of it. Reverse proxy, DNS, backups, dashboards: I set it all up myself and keep it as code, like any other project. Is it more infrastructure than one home needs? Absolutely.</p>
+
 <p>So take a look around, open an issue or borrow an idea. The story is still being written, one line at a time.</p>
 
 <h2>Featured issues</h2>
@@ -27,7 +29,7 @@
 
 <h2>The arsenal</h2>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Build: C# / .NET, Angular, TypeScript, Rust; Ship: Azure, Docker, GitHub Actions, OpenTelemetry; Store: PostgreSQL, SQL Server, Redis, DragonflyDB; Craft: Fedora, Rider, WebStorm, Zed" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Build: C# / .NET, Angular, TypeScript, Rust; Ship: Azure, Azure Pipelines, GitHub Actions, OpenTelemetry; Store: PostgreSQL, SQL Server, Redis, DragonflyDB; Host: Docker, Fedora Server, Komodo, Traefik, AdGuard Home; Craft: Fedora, Rider, WebStorm, Zed" width="100%"></picture>
 
 <h2>To be continued…</h2>
 
