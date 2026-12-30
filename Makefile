@@ -5,7 +5,8 @@
 # to list all targets.
 # =============================================================================
 
-OPEN := $(if $(filter Darwin,$(shell uname -s)),open,xdg-open)
+# setsid keeps the browser launch alive when the terminal closes right after make
+OPEN := $(if $(filter Darwin,$(shell uname -s)),open,setsid xdg-open)
 
 .DEFAULT_GOAL := help
 
